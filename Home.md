@@ -8,3 +8,6 @@ As you test moving to the new API, please let us know of holes you encounter in 
 For more information, please visit the [Javadocs page](https://github.com/lesserwhirls/netcdf-java-api-testing/wiki/Javadocs).
 
 The [Client Changes page](https://github.com/lesserwhirls/netcdf-java-api-testing/wiki/Client-changes) lists common changes to client code that are necessary to move to the new public API.
+
+Note that not all IOSPs are available for use in the new API, which means some file formats may be unreadable at this point.
+Please see the [IOSP page](https://github.com/lesserwhirls/netcdf-java-api-testing/wiki/IOSPs) for more details.
