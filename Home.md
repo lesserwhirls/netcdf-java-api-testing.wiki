@@ -11,3 +11,6 @@ The [Client Changes page](https://github.com/lesserwhirls/netcdf-java-api-testin
 
 Note that not all IOSPs are available for use in the new API, which means some file formats may be unreadable at this point.
 Please see the [IOSP page](https://github.com/lesserwhirls/netcdf-java-api-testing/wiki/IOSPs) for more details.
+
+As with IOSPs, not all Conventions are available for use in the new API.
+Please see the [Conventions page](https://github.com/lesserwhirls/netcdf-java-api-testing/wiki/Conventions) for more details.
