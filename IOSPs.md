@@ -1,6 +1,6 @@
 Many, but not all, netCDF-Java IOSPs have been ported to use the new public API, and thus not all IOSPs are available for use at this point.
 Some of these IOSPs may not be ported at all, depending on need.
-Here is a list of non-ported IOSPs:
+Here is a list of non-ported IOSPs, by netCDF-Java artifact:
 
 ## `cdm-radial`
 * DOppler RAdar Data Exchange Format (DORADE)
@@ -12,7 +12,7 @@ Here is a list of non-ported IOSPs:
 * Universal Radar Format (UF)
 * Chinese Level-II Base Data (Cinrad2)
 
-## `cdm-image`?
+## `cdm-image`
 * Chinese FY-2 satellite image data in AWX format (FYSAT)
 * GOES Ingest and NOAAPORT Interface (GINI)
 
