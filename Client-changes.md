@@ -51,7 +51,7 @@ Use [ucar.nc2.write.NetcdfCopier](https://docs.unidata.ucar.edu/netcdf-java/5.4/
 
 #### ucar.nc2.ncml.NcMLWriter
 
-To write to NcML (as a file, stream, or string), use (ucar.nc2.write.NcmlWriter)[https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/write/NcmlWriter.html] in combination with 
+To write to NcML (as a file, stream, or string), use [ucar.nc2.write.NcmlWriter](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/write/NcmlWriter.html) in combination with 
 
 ## IOSP loading
 
