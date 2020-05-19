@@ -9,14 +9,16 @@ Please open issues or edit this page with any tips you have for changes as you e
 The public static `open(*)` and `openInMemory(*)` methods from `ucar.nc2.NetcdfFile` have been moved to [ucar.nc2.NetcdfFiles](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/NetcdfFiles.html).
 These use the new internal IOSP classes, which produce immutable `NetcdfFile` objects.
 
-`NetcdfFile` objects are not longer constructed using the various `add` methods on `ucar.nc2.NetcdfFile` objects.
+`NetcdfFile` objects are no longer constructed using the various `add` methods on `ucar.nc2.NetcdfFile` objects.
 Instead, `NetcdfFile` objects are constructed using the a [ucar.nc2.NetcdfFile.Builder`](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/NetcdfFile.Builder.html) builder object.
 
 ### ucar.nc2.NetcdfDataset
 
 The public static `acquireDataset(*)` and `openDataset(*)` methods from `ucar.nc2.dataset.NetcdfDataset` have been moved to [ucar.nc2.dataset.NetcdfDatasets](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/dataset/NetcdfDatasets.html).
 
-To create a `NetcdfDataset` object from an existing `NetcdfFile`, use `NetcdfDatasets.enhance(Set<NetcdfDataset.Enhance> mode)`.
+`NetcdfDataset` objects are no longer constructed using the various `add` methods on `ucar.nc2.dataset.NetcdfDataset` objects or a `NetcdfDataset` constructor.
+Instead, `NetcdfDataset` objects are constructed using the a [ucar.nc2.dataset.NetcdfFile.Builder`](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/dataset/NetcdfDataset.Builder.html) builder object.
+The public static `wrap(NetcdfFile ncfile, Set<Enhance> mode)` method from `ucar.nc2.dataset.NetcdfDataset` is now `NetcdfDatasets.enhance(NetcdfFile ncfile, Set<Enhance> mode, CancelTask cancelTask)`, which should be used when enhancing a `ucar.nc2.NetcdfFile` object.
 
 `NetcdfFile` cache related static methods are also found in `ucar.nc2.dataset.NetcdfDatasets`.
 
@@ -55,5 +57,5 @@ To write to NcML (as a file, stream, or string), use (ucar.nc2.write.NcmlWriter)
 
 ### ucar.nc2.iosp
 
-IOSPs are now detected and loaded at runtime using Java [simple service-providers](https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html)https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html).
+IOSPs are now detected and loaded at runtime using Java [simple service-providers](https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html).
 Custom IOSPs can be loaded into netCDF-Java by implementing the [ucar.unidata.io.spi.RandomAccessFileProvider](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/unidata/io/spi/RandomAccessFileProvider.html) interface and providing a `ucar.nc2.iosp.IOServiceProvider` provider-configuration file in the resource directory `META-INF/services` of the jar containing your IOSP.
