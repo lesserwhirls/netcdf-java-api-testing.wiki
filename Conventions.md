@@ -1,4 +1,4 @@
-Many of the Conventions supported by netCDF-Java and their associated `CoordinateSystemBuilders` have ported to use the new public API, but not all.
+Many of the Conventions supported by netCDF-Java and their associated `CoordinateSystemBuilders` have been ported to use the new public API, but not all.
 One common reason that they have not been ported is that we do not have any example files to use for testing.
 Some of these Conventions may not be ported at all, depending on need. Here is a list of non-ported Conventions:
 
