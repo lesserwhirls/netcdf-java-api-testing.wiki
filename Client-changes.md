@@ -16,7 +16,7 @@ Our transition to using these practices is a long term goal that will be realize
 
 The overarching change being made for version 6 is to make (almost) all objects immutable. To do so, methods that mutate internal state are deprecated in version 5, and will be removed in version 6. Creating an object is done with a [Builder](https://en.wikipedia.org/wiki/Builder_pattern), which are static nested classes within the class that is being built. All builders follow the same [fluent api](https://en.wikipedia.org/wiki/Fluent_interface) idiom: `Class.builder().setProperty(*).addProperty(*).build()`.
 
-Separating the creation and the use of an object greatly simplifies the API, and immutability has proven to be an essential tool for bug-free programs.
+Separating the creation and the use of an object greatly simplifies the API, and immutability has proven to be an essential tool for bug-free programming.
 
 ### Changing Collection return types to Immutable
 
@@ -24,17 +24,43 @@ Most methods that return a Collection will return the Immutable variant of it in
 
 We will use the [Guava](https://guava.dev/) immutable collections in order to make immutability part of the API contract.
 
-Since ImmutableList implements List, client code does not need to be changed to compile. See https://github.com/google/guava/wiki/ImmutableCollectionsExplained for background.
+Since ImmutableList implements List, client code does not need to be changed to compile. 
+
+See https://github.com/google/guava/wiki/ImmutableCollectionsExplained for more background.
 
 ## ucar.nc2
 
 ### ucar.nc2.Attribute
 
-An Attribute no longer has a reference to its containing Group or Variable.
+An Attribute no longer has a reference to its containing Group or Variable. 
+
+There is no getFullName(); getName() is preferred, getShortName() returns getName().
+
+### ucar.nc2.CDMNode
+
+CDMNode will be moved into the DAP modules that use it. The classes in ucar.nc2 will not extend it.
 
 ### ucar.nc2.Dimension
 
 A Dimension no longer has a reference to its containing Group.
+
+There is no getFullName(); getName() is preferred, getShortName() returns getName().
+
+Public static methods from `ucar.nc2.Dimension` have been moved to [ucar.nc2.Dimensions](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/Dimensions.html).
+
+### ucar.nc2.EnumTypedef
+
+The method getMap() return a BiMap. Since a Bimap is a Map, client code does not need to change.
+
+String lookupEnumString(int e) returns null if not found.
+
+### ucar.nc2.Group 
+
+Group does not implement AttributeContainer in 6, use Group.attributes(). findAttribute(String name) and findAttributeString(String attName, String defaultValue) remain as convenience methods that call the equivalent method in attributes().
+
+Use findGroupLocal() instead of findGroup() to look for subgroups local to this Group. 
+
+Use findVariableLocal() instead of findVariable() to look for variables local to this Group. Use findVariableOrInPsrent() to look for variables in this Group or a parent Group. Use NetcdfFile.findVariable(String fullNameEscaped) to find a variable anywhere in the NetcdfFile using the full name.
 
 ### ucar.nc2.NetcdfFile
 
@@ -45,6 +71,13 @@ In particular, `open(*)` and `openInMemory(*)` have been moved to NetcdfFiles.
 
 As described above, `NetcdfFile` objects are no longer constructed using a constructor with various mutator methods, such as the `add` methods on `ucar.nc2.NetcdfFile` objects.
 Instead, `NetcdfFile` objects are constructed using a [ucar.nc2.NetcdfFile.Builder`](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/NetcdfFile.Builder.html) builder object.
+
+### ucar.nc2.Variable
+
+Variable does not implement AttributeContainer in 6, use Variable.attributes(). findAttribute(String name) and findAttributeString(String attName, String defaultValue) remain as convenience methods that call the equivalent method in attributes().
+
+## ucar.nc2.dataset
+
 
 ### ucar.nc2.NetcdfDataset
 
