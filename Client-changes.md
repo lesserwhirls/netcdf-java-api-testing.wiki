@@ -104,16 +104,16 @@ Existing catalogs can be read using one of the following methods:
 
 ## Writing with Netcdf-Java
 
-Note that Netcdf-Java only supports writing to netCDF-3 or netCDF-4 files (this is not new to version 5 or 6). In the case of netCDF-4, the [netCDF C library must be loaded](https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/netcdf4_c_library.html).
-
 All of the classes for writing in the ucar.nc2 package are deprecated (ucar.nc2.FileWriter2, ucar.nc2.NetcdfFileWriter, ucar.nc2.NcDumpW), and equivalent functionality now lives in ucar.nc2.write.
 
 NetcdfDataset.main() was used as a CLI for writing a CDM file (eg GRIB) to NetCDF. This is deprecated and replaced by ucar.nc2.write.Nccopy.
 
-* ucar.nc2.write.Nccopy is a command line interface similar to the nccopy c utility, replacing ucar.nc2.dataset.NetcdfDataset.main().
-* ucar.nc2.write.Ncdump is a command line interface similar to ncdump c utility, replacing ucar.nc2.NCdumpW.
-* ucar.nc2.write.NetcdfCopier replaces FileWriter2, this is the medium level interface.
-* ucar.nc2.write.NetcdfFormatWriter replaces NetcdfFileWriter, this is the low level interface.
+* **ucar.nc2.write.Nccopy** is a command line interface similar to the nccopy c utility, replacing ucar.nc2.dataset.NetcdfDataset.main().
+* **ucar.nc2.write.Ncdump** is a command line interface similar to ncdump c utility, replacing ucar.nc2.NCdumpW.
+* **ucar.nc2.write.NetcdfCopier** replaces FileWriter2, this is the medium level interface.
+* **ucar.nc2.write.NetcdfFormatWriter** replaces NetcdfFileWriter, this is the low level interface.
+
+Note that Netcdf-Java only supports writing to netCDF-3 or netCDF-4 files (this is not new to version 5 or 6). In the case of netCDF-4, the [netCDF C library must be loaded](https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/netcdf4_c_library.html).
 
 ### Writing NcML
 
