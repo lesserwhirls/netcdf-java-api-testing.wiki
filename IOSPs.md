@@ -32,6 +32,16 @@ Here is a list of non-ported IOSPs, by netCDF-Java artifact:
 * GeoTIFF
 * Shapefile
 
+## `cdm-mcidas`
+* GempakStationFileIOSP
+* GempakSoundingIOSP
+* GempakSurfaceIOSP
+* AreaServiceProvider
+* McIDASGridServiceProvider
+
+## `cdm-vis5d`
+* Vis5DIosp
+
 
 If any of these are critical for your needs, [please let us know](https://github.com/lesserwhirls/netcdf-java-api-testing/issues) and we will work to get them ported to facilitate testing.
 Again, some of these will eventually be ported (e.g. NEXRAD level 2 and 3 IOSPs), but some might not.
