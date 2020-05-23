@@ -1,6 +1,6 @@
 This page highlights common changes to client code that are necessary to move to the new public API.
 
-As a rule, deprecated methods indicate their replacement in the Javadoc. Consider the javadoc definitive and open an issue if it is incorrect, misleading, or missing. In some cases, functionality is being withdrawn. If that impacts you and there is no workaround please let us know.
+As a rule, deprecated methods indicate their replacement in the javadoc. Consider the javadoc definitive and open an issue if it is incorrect, misleading, or missing. In some cases, functionality is being withdrawn. If that impacts you and there is no workaround please let us know.
 
 Please open issues or edit this page with any tips you have for changes as you encounter them.
 
@@ -10,7 +10,7 @@ Please open issues or edit this page with any tips you have for changes as you e
 
 We are following [Google Best Practices for Java Libraries](https://jlbp.dev/) for the evolution of interconnected Java libraries. If you are building Java libraries for use by others outside of your organization, we strongly recommend them.
 
-Our transition to using these practices is a long term goal that will be realized over the next several versions of Netcdf-Java.
+Our transition to fully using these practices is a long term goal that will be realized over the next several versions of Netcdf-Java.
 
 ### Building Immutable Objects
 
@@ -78,7 +78,6 @@ Variable does not implement AttributeContainer in 6, use Variable.attributes(). 
 
 ## ucar.nc2.dataset
 
-
 ### ucar.nc2.NetcdfDataset
 
 All public static methods from `ucar.nc2.dataset.NetcdfDataset` have been moved to [ucar.nc2.dataset.NetcdfDatasets](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/dataset/NetcdfDatasets.html).
@@ -103,25 +102,41 @@ Existing catalogs can be read using one of the following methods:
 `buildFromString(String catalogAsString, URI docBaseUri)`
 `buildFromURI(URI uri)`
 
-## Writing with netCDF-Java
+## Writing with Netcdf-Java
 
-### netcdf-3 and netcdf-4 files
+Note that Netcdf-Java only supports writing to netCDF-3 or netCDF-4 files (this is not new to version 5 or 6). In the case of netCDF-4, the [netCDF C library must be loaded](https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/netcdf4_c_library.html).
 
-#### ucar.nc2.FileWriter2
+All of the classes for writing in the ucar.nc2 package are deprecated (ucar.nc2.FileWriter2, ucar.nc2.NetcdfFileWriter, ucar.nc2.NcDumpW), and equivalent functionality now lives in ucar.nc2.write.
 
-Low-level writing of netcdf formatted files is now handled by [ucar.nc2.write.NetcdfFormatWriter](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/write/NetcdfFormatWriter.html), in combination with [ucar.nc2.write.NetcdfFormatWriter.Builder](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/write/NetcdfFormatWriter.Builder.html)
+NetcdfDataset.main() was used as a CLI for writing a CDM file (eg GRIB) to NetCDF. This is deprecated and replaced by ucar.nc2.write.Nccopy.
 
-#### ucar.nc2.NetcdfFileWriter
+* ucar.nc2.write.Nccopy is a command line interface similar to the nccopy c utility, replacing ucar.nc2.dataset.NetcdfDataset.main().
+* ucar.nc2.write.Ncdump is a command line interface similar to ncdump c utility, replacing ucar.nc2.NCdumpW.
+* ucar.nc2.write.NetcdfCopier replaces FileWriter2, this is the medium level interface.
+* ucar.nc2.write.NetcdfFormatWriter replaces NetcdfFileWriter, this is the low level interface.
 
-Use [ucar.nc2.write.NetcdfCopier](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/write/NetcdfCopier.html) for copying a `NetcdfFile` object, or parts of one, to a netcdf-3 or netcdf-4 disk file.
+### Writing NcML
 
-#### ucar.nc2.ncml.NcMLWriter
+ucar.nc2.NcmlWriter is deprecated. To write to NcML (as a file, stream, or string), use [ucar.nc2.write.NcmlWriter](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/write/NcmlWriter.html). 
 
-To write to NcML (as a file, stream, or string), use [ucar.nc2.write.NcmlWriter](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/write/NcmlWriter.html) in combination with 
+## Service Provider Interfaces
 
-## IOSP loading
+The use of Java Service Provider Interfaces is not new, but in version 5+, we use it exclusively for dynamic runtime class loading and discovery. A service provider is identified by placing a _provider-configuration file_ in the resource directory _META-INF/services_ of the jar file that the implementing class lives in. See https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html for details.
 
-### ucar.nc2.iosp
+### ucar.unidata.iosp.IOServiceProvider
 
-IOSPs are now detected and loaded at runtime using Java [simple service-providers](https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html).
-Custom IOSPs can be loaded into netCDF-Java by implementing the [ucar.unidata.io.spi.RandomAccessFileProvider](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/unidata/io/spi/RandomAccessFileProvider.html) interface and providing a `ucar.nc2.iosp.IOServiceProvider` provider-configuration file in the resource directory `META-INF/services` of the jar containing your IOSP.
+Custom IOSPs are loaded into netCDF-Java by implementing the ucar.unidata.iosp.IOServiceProvider interface. These depend on having a RandomAccessFile to read data and metadata from.
+
+Version 5 contains extensive module refactoring and dependency management in order to minimize runtime memory use. The core CDM library now contains only netCDF-3, netCDF-4, HDF-4, and HDF-5 IOSPs. All other IOSPs are discovered at runtime by examining the jar files on the classpath. 
+
+###  ucar.nc2.dataset.spi.NetcdfFileProvider
+
+NetcdfFile providers that are not based on RandomAccessFile  implement the NetcdfFileProvider interface. These are typically remote access protocols such as OpenDAP and CdmRemote.
+
+### ucar.nc2.dataset.spi.CoordSystemBuilderFactory
+
+A CoordSystemBuilder knows how to interpret a dataset's metadata to construct Coordinate Systems for the dataset. These implement a CoordSystemBuilderFactory interface for runtime discovery.
+
+### ucar.unidata.io.spi.RandomAccessFileProvider
+
+A RandomAccessFileProvider can provide a ucar.unidata.io.RandomAccessFile that is not based on a java.io.RandomAccessFile. This is used for remote access like HttpRandomAccessFile and S3RandomAccessFile, and non-standard access like InMemoryRandomAccessFile.
