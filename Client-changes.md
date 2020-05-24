@@ -24,7 +24,7 @@ Most methods that return a Collection will return the Immutable variant of it in
 
 We will use the [Guava](https://guava.dev/) immutable collections in order to make immutability part of the API contract.
 
-Since ImmutableList implements List, client code does not need to be changed to compile. 
+Since ImmutableList implements List, client code does not need to be changed to compile. The list must be copied to a mutable list if the client needs to modify it, so this change may uncover those instances.
 
 See https://github.com/google/guava/wiki/ImmutableCollectionsExplained for more background.
 
