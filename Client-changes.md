@@ -140,3 +140,25 @@ A CoordSystemBuilder knows how to interpret a dataset's metadata to construct Co
 ### ucar.unidata.io.spi.RandomAccessFileProvider
 
 A RandomAccessFileProvider can provide a ucar.unidata.io.RandomAccessFile that is not based on a java.io.RandomAccessFile. This is used for remote access like HttpRandomAccessFile and S3RandomAccessFile, and non-standard access like InMemoryRandomAccessFile.
+
+## Utility and Miscellaneous classes
+
+Most utility and miscellaneous classes have been marked INTERNAL CLASSES DO NOT USE. If you need to use any of these directly, please let us know. These include:
+
+* ucar.nc2.util.*
+* ucar.unidata.util.*
+
+## ucar.unidata.geoloc
+
+Concrete classes are withdrawn from the public API, only use the interfaces:
+* EarthLocationImpl: use EarthLocation
+* LatLonPointImpl: use LatLonPoint
+* ProjectionImpl: use Projection
+* ProjectionPointImpl: use ProjectionPoint
+* StationImpl: use Station
+* VerticalTransformImpl: use VerticalTransform
+
+VerticalTransform will move from package ucar.unidata.geoloc.vertical to ucar.unidata.geoloc.
+
+Public static methods have been moved from LatLonPointImpl to LatLonPoints.
+
