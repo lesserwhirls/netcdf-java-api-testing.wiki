@@ -12,7 +12,6 @@ Some of these Conventions may not be ported at all, depending on need. Here is a
 * Modis
 * Npp
 * Nssl
-* WRF (not finished - needs transforms)
 
 If any of these are critical for your needs, [please let us know](https://github.com/lesserwhirls/netcdf-java-api-testing/issues) and we will work to get them ported to facilitate testing.
 It's likely we will need a sample file.
