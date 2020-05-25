@@ -168,16 +168,3 @@ Public static methods have been moved from LatLonPointImpl to LatLonPoints.
 
 * ProjectionPoint latLonToProj(LatLonPoint latlon, ProjectionPoint result);
 * LatLonPoint projToLatLon(ProjectionPoint ppt, LatLonPoint result);
-
-(see branch geolocImpl
-  public Projection CoordinateSystem.getProjection()
-  public static Projection CoordTransBuilder.makeProjection(CoverageTransform gct, Formatter errInfo)
-  public ProjectionCT(String name, String authority, Projection proj)
-    public Projection getProjection()
-    public Builder<?> setProjection(Projection projection) {
-
-
-
-
-
-
