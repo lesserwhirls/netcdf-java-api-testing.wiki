@@ -121,7 +121,9 @@ ucar.nc2.NcmlWriter is deprecated. To write to NcML (as a file, stream, or strin
 
 ## Service Provider Interfaces
 
-The use of Java Service Provider Interfaces is not new, but in version 5+, we use it exclusively for dynamic runtime class loading and discovery. A service provider is identified by placing a _provider-configuration file_ in the resource directory _META-INF/services_ of the jar file that the implementing class lives in. See https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html for details.
+The use of Java Service Provider Interfaces is not new, but in version 5+, we use it exclusively for dynamic runtime class loading and discovery. A service provider is identified by placing a _provider-configuration file_ in the resource directory _META-INF/services_ of the jar file that the implementing class lives in. See https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html for details. 
+
+All of Unidata's released jar files have these provider-configuration files, there is nothing you need to. The information here is needed only if you are adding dynamically loaded classes to netCDF-Java.
 
 ### ucar.unidata.iosp.IOServiceProvider
 
@@ -147,12 +149,11 @@ Most utility and miscellaneous classes have been marked INTERNAL CLASSES DO NOT 
 
 * ucar.nc2.util.*
 * ucar.unidata.util.*
+* subpackages of ucar.unidata.io.*
 
 ## ucar.unidata.geoloc
 
-ucar.unidata.geoloc.projection.* are withdrawn from the public API.
-
-Concrete classes are withdrawn from the public API, only use the interfaces:
+These concrete classes will be removed, only use the interfaces:
 * EarthLocationImpl: use EarthLocation
 * LatLonPointImpl: use LatLonPoint
 * ProjectionImpl: use Projection
@@ -160,11 +161,16 @@ Concrete classes are withdrawn from the public API, only use the interfaces:
 * StationImpl: use Station
 * VerticalTransformImpl: use VerticalTransform
 
-VerticalTransform will move from package ucar.unidata.geoloc.vertical to ucar.unidata.geoloc.
-
 Public static methods have been moved from LatLonPointImpl to LatLonPoints.
 
-### Projection
+All subpackages are withdrawn from the public API (ogi, projection, vertical).
+
+### Changes to the public API in version 6, not in version 5
+
+* The above interfaces will become immutable classes (should be no client code changes needed).
+* VerticalTransform will move from package ucar.unidata.geoloc.vertical to ucar.unidata.geoloc.
+
+In ucar.unidata.geoloc.Projection:
 
 * ProjectionPoint latLonToProj(LatLonPoint latlon, ProjectionPoint result);
 * LatLonPoint projToLatLon(ProjectionPoint ppt, LatLonPoint result);
