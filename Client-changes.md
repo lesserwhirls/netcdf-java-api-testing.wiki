@@ -150,6 +150,8 @@ Most utility and miscellaneous classes have been marked INTERNAL CLASSES DO NOT 
 
 ## ucar.unidata.geoloc
 
+ucar.unidata.geoloc.projection.* are withdrawn from the public API.
+
 Concrete classes are withdrawn from the public API, only use the interfaces:
 * EarthLocationImpl: use EarthLocation
 * LatLonPointImpl: use LatLonPoint
@@ -161,4 +163,21 @@ Concrete classes are withdrawn from the public API, only use the interfaces:
 VerticalTransform will move from package ucar.unidata.geoloc.vertical to ucar.unidata.geoloc.
 
 Public static methods have been moved from LatLonPointImpl to LatLonPoints.
+
+### Projection
+
+* ProjectionPoint latLonToProj(LatLonPoint latlon, ProjectionPoint result);
+* LatLonPoint projToLatLon(ProjectionPoint ppt, LatLonPoint result);
+
+(see branch geolocImpl
+  public Projection CoordinateSystem.getProjection()
+  public static Projection CoordTransBuilder.makeProjection(CoverageTransform gct, Formatter errInfo)
+  public ProjectionCT(String name, String authority, Projection proj)
+    public Projection getProjection()
+    public Builder<?> setProjection(Projection projection) {
+
+
+
+
+
 
