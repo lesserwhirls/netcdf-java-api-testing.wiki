@@ -113,7 +113,7 @@ NetcdfDataset.main() was used as a CLI for writing a CDM file (eg GRIB) to NetCD
 * **ucar.nc2.write.NetcdfCopier** replaces FileWriter2, this is the medium level interface.
 * **ucar.nc2.write.NetcdfFormatWriter** replaces NetcdfFileWriter, this is the low level interface.
 
-Note that Netcdf-Java only supports writing to netCDF-3 or netCDF-4 files (this is not new to version 5 or 6). In the case of netCDF-4, the [netCDF C library must be loaded](https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/netcdf4_c_library.html).
+Note that Netcdf-Java only supports writing to netCDF-3 or netCDF-4 files (this is not new to version 5 or 6). In the case of netCDF-4, the [netCDF C library must be loaded](https://docs.unidata.ucar.edu/netcdf-java/current/userguide/netcdf4_c_library.html).
 
 ### Writing NcML
 
