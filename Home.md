@@ -17,6 +17,9 @@ Please see the [IOSP page](https://github.com/lesserwhirls/netcdf-java-api-testi
 As with IOSPs, not all Conventions are available for use in the new API.
 Please see the [Conventions page](https://github.com/lesserwhirls/netcdf-java-api-testing/wiki/Conventions) for more details.
 
+Currently, the Scientific Feature Types (`ucar.nc2.dt`, `ucar.nc2.ft`, `ucar.nc2.ft2`) are deprecated without replacement.
+These need to be extensively refactored, and will be addressed by a future effort.
+
 ## Suggested testing/feedback workflow
 
 The general approach is to try to build your code against netCDF-Java 5.4 snapshots and see what deprecation warnings appear.
