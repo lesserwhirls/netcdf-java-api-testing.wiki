@@ -5,3 +5,4 @@
 * Functionality not currently available through the public API:
   * [IOSPs](https://github.com/lesserwhirls/netcdf-java-api-testing/wiki/IOSPs)
   * [Conventions](https://github.com/lesserwhirls/netcdf-java-api-testing/wiki/Conventions)
+* General netCDF-Java [Roadmap](https://github.com/lesserwhirls/netcdf-java-api-testing/wiki/Roadmap-for-Netcdf-Java)
