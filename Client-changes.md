@@ -28,6 +28,12 @@ Since ImmutableList implements List, client code does not need to be changed to 
 
 See https://github.com/google/guava/wiki/ImmutableCollectionsExplained for more background.
 
+### Changes to be made in version 6, not in version 5
+
+Certain changes will wait until version 6, and cant be backported to version 5, because they break existing code.
+
+* Uses of ucar.nc2.util.Optional will be changed to use java.util.Optional.
+
 ## ucar.nc2
 
 ### ucar.nc2.Attribute
