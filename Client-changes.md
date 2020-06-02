@@ -32,6 +32,7 @@ See https://github.com/google/guava/wiki/ImmutableCollectionsExplained for more 
 
 Certain changes will wait until version 6, and cant be backported to version 5, because they break existing code.
 
+* ucar.nc2.dataset.SequenceDS will extend ucar.nc2.Sequence, not ucar.nc2.dataset.StructureDS
 * Uses of ucar.nc2.util.Optional will be changed to use java.util.Optional.
 * In ucar.unidata.geoloc.Projection:
   * latLonToProj() will return ProjectionPoint, not ProjectionPointImpl.
