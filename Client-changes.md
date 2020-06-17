@@ -97,10 +97,6 @@ In particular the `acquireFile(*)`, `acquireDataset(*)`, `openFile(*)` and `open
 `NetcdfDataset` objects are no longer constructed using a constructor and the various mutator methods such as `add` methods on `ucar.nc2.dataset.NetcdfDataset`.
 Instead, `NetcdfDataset` objects are constructed using the a [ucar.nc2.dataset.NetcdfFile.Builder`](https://docs.unidata.ucar.edu/netcdf-java/5.4/javadoc/ucar/nc2/dataset/NetcdfDataset.Builder.html) builder object.
 
-## ucar.nc2.write
-
-All NetCDF file writing is moving to this package, and is extensively refactored. The notion of being in  _define mode_ is no longer supported. For Netcdf3, writing to existing files is limited to writing data to existing variables, including extending along the unlimited dimension. Netcdf4 supports arbitrary modifications to existing files. 
-
 ## THREDDS Client Catalogs
 
 ### thredds.catalog
@@ -128,6 +124,8 @@ NetcdfDataset.main() was used as a CLI for writing a CDM file (eg GRIB) to NetCD
 * **ucar.nc2.write.NetcdfFormatWriter** replaces NetcdfFileWriter, this is the low level interface.
 
 Note that Netcdf-Java only supports writing to netCDF-3 or netCDF-4 files (this is not new to version 5 or 6). In the case of netCDF-4, the [netCDF C library must be loaded](https://docs.unidata.ucar.edu/netcdf-java/current/userguide/netcdf4_c_library.html).
+
+The notion of being in  _define mode_ is no longer supported. For netCDF-3, writing to existing files is limited to writing data to existing variables, including extending along the unlimited dimension. NetCDF-4 supports arbitrary modifications to existing files. 
 
 ### Writing NcML
 
